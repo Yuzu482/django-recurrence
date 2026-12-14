@@ -2,6 +2,12 @@
 Changes
 =======
 
+Unreleased
+----------
+
+- Fix an ``IntegrityError`` when the model managers save a rule with
+  an unnumbered weekday such as ``BYDAY=MO`` (#119).
+
 1.15.1 (2026-11-22)
 -------------------
 

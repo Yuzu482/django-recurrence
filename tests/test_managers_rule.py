@@ -62,6 +62,19 @@ def test_create_from_rule_object_byday():
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize('byday, index', [('MO', 0), ('2TU', 2), ('-1FR', -1)])
+def test_save_parsed_weekday(byday, index):
+    text = f'RRULE:FREQ=MONTHLY;BYDAY={byday}'
+    rule = recurrence.deserialize(text).rrules[0]
+    saved = Rule.objects.create_from_rule_object(
+        choices.INCLUSION, rule, Recurrence.objects.create()
+    )
+
+    assert saved.params.get(param='byday').index == index
+    assert recurrence.serialize(saved.to_rule_object()) == text
+
+
+@pytest.mark.django_db
 def test_create_from_rule_object_bymonth():
     limits = Recurrence.objects.create()
     rule = Rule.objects.create(
